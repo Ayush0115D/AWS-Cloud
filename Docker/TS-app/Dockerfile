@@ -20,4 +20,11 @@ COPY --from=builder /home/build/dist dist/
 COPY --from=builder /home/build/package*.json .
 
 RUN npm install --omit=dev
+# //Security best practices
+RUN addgroup --sytem --gid 1001 nodejs
+RUN adduser --system --uid 1001 nodejs
+USER nodejs
+# //now this user have no access to the root permissions and can only access the files in the /home/app directory
+EXPOSE 8000
+# ENV PORT=8000 (If u have port already in code and do not want to use Expose command then you can use this )
 CMD ["npm", "start"]
